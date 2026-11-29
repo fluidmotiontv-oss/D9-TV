@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated dragon9 creator account profile and edge streaming preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the creator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Creator display name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 500
+        },
+        "studioName": {
+          "type": "string",
+          "description": "Creator studio or channel name.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "preferredRegion": {
+          "type": "string",
+          "description": "Default global edge POP code.",
+          "enum": ["TYO", "FRA", "IAD", "SIN", "LHR", "GRU"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "studioName", "preferredRegion", "createdAt", "updatedAt"]
+    },
+    "VideoBookmark": {
+      "title": "VideoBookmark",
+      "description": "Creator bookmarked video reference saved under user profile.",
+      "type": "object",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "description": "ID of the bookmarked dragon9 video.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "UID of the user who saved the bookmark.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the bookmarked video.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the bookmarked video.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmark was saved."
+        }
+      },
+      "required": ["videoId", "ownerUid", "title", "category", "savedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private creator profile and preferences isolated strictly to the owning authenticated user."
+    },
+    "/users/{userId}/bookmarks/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoBookmark" },
+      "description": "Saved video bookmarks owned by the creator."
+    }
+  }
+}

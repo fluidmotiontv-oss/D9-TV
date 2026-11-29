@@ -1,0 +1,6 @@
+{
+  "name": "dragon9",
+  "description": "High-resolution video hosting framework with adaptive streaming, structured tagging, and real-time global creator analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
